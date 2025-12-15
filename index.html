@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample HTML Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagramy Venna</title>
+    <style>
+        body { font-family: system-ui, Arial; padding: 18px; }
+        #controls { display:flex; gap:24px; align-items:flex-start; }
+        #expressions { display:flex; flex-direction:column; gap:6px; }
+        canvas { background: #fff; border:1px solid #ddd; }
+        label.expr { display:flex; align-items:center; gap:8px; }
+        .legend { display:flex; gap:12px; margin-top:8px; }
+        .color-swatch { width:18px; height:10px; display:inline-block; border:1px solid #ccc }
+    </style>
+</head>
+<body>
+    <h1>Diagramy Venna (3 zbiory)</h1>
+    <p>Wybierz wyrażenia z listy — zaznaczone obszary zostaną kreskowane.</p>
+
+    <div id="controls">
+        <div id="expressions">
+            <strong>Wyrażenia (zaznacz):</strong>
+            <label class="expr"><input type="checkbox" data-key="A"> A</label>
+            <label class="expr"><input type="checkbox" data-key="B"> B</label>
+            <label class="expr"><input type="checkbox" data-key="C"> C</label>
+            <label class="expr"><input type="checkbox" data-key="Aub"> A ∪ B</label>
+            <label class="expr"><input type="checkbox" data-key="Aib"> A ∩ B</label>
+            <label class="expr"><input type="checkbox" data-key="Amb"> A \ B</label>
+            <label class="expr"><input type="checkbox" data-key="Buc"> B ∪ C</label>
+            <label class="expr"><input type="checkbox" data-key="Auc"> A ∪ C</label>
+            <label class="expr"><input type="checkbox" data-key="Aubuc"> A ∪ B ∪ C</label>
+            <label class="expr"><input type="checkbox" data-key="Bic"> B ∩ C</label>
+            <label class="expr"><input type="checkbox" data-key="Aic"> A ∩ C</label>
+            <label class="expr"><input type="checkbox" data-key="Aibic"> A ∩ B ∩ C</label>
+            <label class="expr"><input type="checkbox" data-key="BminusC"> B \ C</label>
+            <label class="expr"><input type="checkbox" data-key="AminusC"> A \ C</label>
+            <label class="expr"><input type="checkbox" data-key="BminusA"> B \ A</label>
+            <label class="expr"><input type="checkbox" data-key="CminusB"> C \ B</label>
+            <label class="expr"><input type="checkbox" data-key="CminusA"> C \ A</label>
+            <label class="expr"><input type="checkbox" data-key="AuBminusC"> A ∪ (B \ C)</label>
+            <label class="expr"><input type="checkbox" data-key="AibUc"> A ∩ (B ∪ C)</label>
+            <label class="expr"><input type="checkbox" data-key="(Aib)minusC"> (A ∩ B) \ C</label>
+            <div style="margin-top:6px">
+                <button id="clearBtn">Wyczyść</button>
+            </div>
+        </div>
+
+        <div>
+            <canvas id="myCanvas" width="640" height="460"></canvas>
+            <div class="legend">
+                <div><span class="color-swatch" style="background:rgba(255,0,0,0.15)"></span> A</div>
+                <div><span class="color-swatch" style="background:rgba(0,0,255,0.15)"></span> B</div>
+                <div><span class="color-swatch" style="background:rgba(0,128,0,0.15)"></span> C</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
