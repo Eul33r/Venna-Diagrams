@@ -27,6 +27,16 @@
 		BminusA: { label: 'B \ A', fn: (a,b,c)=>b && !a, color:'rgba(70,120,90,0.45)' },
 		CminusB: { label: 'C \ B', fn: (a,b,c)=>c && !b, color:'rgba(120,60,140,0.45)' },
 		CminusA: { label: 'C \ A', fn: (a,b,c)=>c && !a, color:'rgba(90,160,80,0.45)' },
+		// complements and omega
+		Aprime: { label: "A'", fn: (a,b,c)=>!a, color:'rgba(120,120,120,0.5)' },
+		Bprime: { label: "B'", fn: (a,b,c)=>!b, color:'rgba(100,100,140,0.5)' },
+		Cprime: { label: "C'", fn: (a,b,c)=>!c, color:'rgba(140,100,100,0.5)' },
+		AprimeBprime: { label: "A' ∩ B'", fn: (a,b,c)=>!a && !b, color:'rgba(110,90,140,0.45)' },
+		AprimeCprime: { label: "A' ∩ C'", fn: (a,b,c)=>!a && !c, color:'rgba(140,90,110,0.45)' },
+		BprimeCprime: { label: "B' ∩ C'", fn: (a,b,c)=>!b && !c, color:'rgba(90,140,110,0.45)' },
+		AprimeBprimeCprime: { label: "A' ∩ B' ∩ C'", fn: (a,b,c)=>!a && !b && !c, color:'rgba(80,120,140,0.45)' },
+		AprimeUnionBprime: { label: "A' ∪ B'", fn: (a,b,c)=>!a || !b, color:'rgba(120,80,160,0.45)' },
+		Omega: { label: 'Ω', fn: ()=>true, color:'rgba(0,0,0,0.25)' },
 		AuBminusC: { label: 'A ∪ (B \ C)', fn: (a,b,c)=>a || (b && !c), color:'rgba(0,140,160,0.45)' },
 		AibUc: { label: 'A ∩ (B ∪ C)', fn: (a,b,c)=>a && (b||c), color:'rgba(200,40,140,0.45)' },
 		'(Aib)minusC': { label: '(A ∩ B) \ C', fn: (a,b,c)=> (a && b) && !c, color:'rgba(40,100,200,0.45)' }
